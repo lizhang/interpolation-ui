@@ -1,3 +1,342 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Theme: simple (default) ──────────────────────────────────────────── */
+:root {
+  /* Primary accent */
+  --color-primary:       #4f46e5; /* indigo-600 */
+  --color-primary-hover: #4338ca; /* indigo-700 */
+  --color-primary-muted: #a5b4fc; /* indigo-300 */
+  --color-primary-ring:  #c7d2fe; /* indigo-200  — focus ring glow */
+  --color-primary-text:  #4338ca; /* indigo-700  — text on white bg */
+  --color-primary-icon:  #6366f1; /* indigo-500  — icons & input focus border */
+
+  /* Page background gradient */
+  --color-page-start: #f1f5f9; /* slate-100 */
+  --color-page-end:   #eef2ff; /* indigo-50  */
+
+  /* Success */
+  --color-success-bg:   #dcfce7; /* green-100 */
+  --color-success:      #16a34a; /* green-600 */
+  --color-success-text: #15803d; /* green-700 */
+  --color-success-icon: #22c55e; /* green-500 */
+
+  /* Error */
+  --color-error-bg:     #fef2f2; /* red-50  */
+  --color-error-border: #fecaca; /* red-200 */
+  --color-error:        #ef4444; /* red-500 */
+  --color-error-text:   #b91c1c; /* red-700 */
+  --color-error-body:   #dc2626; /* red-600 */
+  --color-error-input:  #f87171; /* red-400  — invalid input border */
+  --color-error-ring:   #fecaca; /* red-200  — invalid input focus ring */
+
+  /* Neutral surfaces & borders */
+  --color-surface:        #ffffff;
+  --color-surface-muted:  #f9fafb; /* gray-50  */
+  --color-border:         #e5e7eb; /* gray-200 */
+  --color-border-subtle:  #f3f4f6; /* gray-100 */
+  --color-border-input:   #d1d5db; /* gray-300 */
+  --color-step-dot:       #d1d5db; /* gray-300 */
+
+  /* Text */
+  --color-text-heading:  #111827; /* gray-900 */
+  --color-text-label:    #374151; /* gray-700 */
+  --color-text-body:     #6b7280; /* gray-500 */
+  --color-text-muted:    #9ca3af; /* gray-400 */
+  --color-text-subtle:   #4b5563; /* gray-600 */
+  --color-text-filename: #1f2937; /* gray-800 */
+}
+
+/* ── Theme: dark ──────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary accent — lighter shades for contrast on dark backgrounds */
+  --color-primary:       #818cf8; /* indigo-400 */
+  --color-primary-hover: #a5b4fc; /* indigo-300 */
+  --color-primary-muted: #3730a3; /* indigo-800 */
+  --color-primary-ring:  #4338ca; /* indigo-700 */
+  --color-primary-text:  #a5b4fc; /* indigo-300 */
+  --color-primary-icon:  #818cf8; /* indigo-400 */
+
+  /* Page background gradient */
+  --color-page-start: #0f172a; /* slate-900 */
+  --color-page-end:   #1e1b4b; /* indigo-950 */
+
+  /* Success */
+  --color-success-bg:   #14532d; /* green-900 */
+  --color-success:      #4ade80; /* green-400 */
+  --color-success-text: #86efac; /* green-300 */
+  --color-success-icon: #4ade80; /* green-400 */
+
+  /* Error */
+  --color-error-bg:     #450a0a; /* red-950 */
+  --color-error-border: #7f1d1d; /* red-900 */
+  --color-error:        #f87171; /* red-400 */
+  --color-error-text:   #fca5a5; /* red-300 */
+  --color-error-body:   #f87171; /* red-400 */
+  --color-error-input:  #f87171; /* red-400 */
+  --color-error-ring:   #7f1d1d; /* red-900 */
+
+  /* Neutral surfaces & borders */
+  --color-surface:        #1e293b; /* slate-800 */
+  --color-surface-muted:  #0f172a; /* slate-900 */
+  --color-border:         #334155; /* slate-700 */
+  --color-border-subtle:  #1e293b; /* slate-800 */
+  --color-border-input:   #475569; /* slate-600 */
+  --color-step-dot:       #475569; /* slate-600 */
+
+  /* Text */
+  --color-text-heading:  #f1f5f9; /* slate-100 */
+  --color-text-label:    #cbd5e1; /* slate-300 */
+  --color-text-body:     #94a3b8; /* slate-400 */
+  --color-text-muted:    #64748b; /* slate-500 */
+  --color-text-subtle:   #cbd5e1; /* slate-300 */
+  --color-text-filename: #e2e8f0; /* slate-200 */
+}
+
+/* ── Semantic component classes ───────────────────────────────────────── */
+@layer components {
+
+  /* Stats bar */
+  .stats-bar {
+    @apply flex items-center justify-center gap-3 mb-4 text-sm;
+    color: var(--color-text-muted);
+  }
+  .stats-item {
+    @apply flex items-center gap-1.5;
+  }
+
+  /* Theme toggle button — fixed top-right */
+  .theme-toggle {
+    @apply fixed top-4 right-4 rounded-full p-2 transition-colors z-10;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+  .theme-toggle:hover {
+    color: var(--color-text-heading);
+    border-color: var(--color-border-input);
+  }
+
+  /* Layout */
+  .page {
+    @apply min-h-screen flex items-center justify-center p-4;
+    background: linear-gradient(to bottom right, var(--color-page-start), var(--color-page-end));
+  }
+
+  .card {
+    @apply rounded-2xl shadow-lg p-8;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  /* Typography */
+  .heading {
+    @apply text-3xl font-bold tracking-tight;
+    color: var(--color-text-heading);
+  }
+
+  .subheading {
+    @apply text-xl font-semibold;
+    color: var(--color-text-heading);
+  }
+
+  .description {
+    @apply mt-2 text-sm;
+    color: var(--color-text-body);
+  }
+
+  .field-label {
+    @apply text-sm font-medium;
+    color: var(--color-text-label);
+  }
+
+  .field-error {
+    @apply text-xs;
+    color: var(--color-error);
+  }
+
+  .text-body {
+    @apply text-sm;
+    color: var(--color-text-body);
+  }
+
+  .text-muted {
+    @apply text-sm;
+    color: var(--color-text-muted);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply rounded-lg px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors;
+    background-color: var(--color-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+  }
+  .btn-primary:disabled {
+    background-color: var(--color-primary-muted);
+    cursor: not-allowed;
+  }
+
+  .btn-primary-sm {
+    @apply rounded-lg px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors;
+    background-color: var(--color-primary);
+  }
+  .btn-primary-sm:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  /* Text input */
+  .input-field {
+    @apply rounded-lg border px-3 py-2.5 text-sm outline-none transition-colors;
+    border-color: var(--color-border-input);
+    background-color: var(--color-surface);
+    color: var(--color-text-heading);
+  }
+  .input-field::placeholder {
+    color: var(--color-text-muted);
+  }
+  .input-field:focus {
+    box-shadow: 0 0 0 2px var(--color-primary-ring);
+    border-color: var(--color-primary-icon);
+  }
+  .input-field:disabled {
+    background-color: var(--color-surface-muted);
+    cursor: not-allowed;
+  }
+  .input-field--error {
+    border-color: var(--color-error-input);
+  }
+  .input-field--error:focus {
+    box-shadow: 0 0 0 2px var(--color-error-ring);
+    border-color: var(--color-error-input);
+  }
+
+  /* File drop zone */
+  .drop-zone {
+    @apply flex items-center gap-3 rounded-lg border-2 border-dashed px-4 py-3 transition-colors cursor-pointer;
+    border-color: var(--color-border-input);
+    background-color: var(--color-surface);
+  }
+  .drop-zone:not(.drop-zone--disabled):hover {
+    border-color: var(--color-primary-icon);
+  }
+  .drop-zone--disabled {
+    border-color: var(--color-border);
+    background-color: var(--color-surface-muted);
+    cursor: not-allowed;
+  }
+  .drop-zone-icon {
+    @apply h-5 w-5 flex-shrink-0;
+    color: var(--color-text-muted);
+  }
+  .drop-zone-icon--filled {
+    color: var(--color-primary-icon);
+  }
+  .drop-zone-text {
+    @apply truncate text-sm;
+    color: var(--color-text-muted);
+  }
+  .drop-zone-text--filled {
+    color: var(--color-text-filename);
+  }
+  .drop-zone-remove {
+    @apply ml-auto flex-shrink-0 text-xs transition-colors;
+    color: var(--color-text-muted);
+  }
+  .drop-zone-remove:hover {
+    color: var(--color-error);
+  }
+
+  /* Status panel */
+  .status-panel {
+    @apply rounded-xl px-5 py-4 flex flex-col gap-3;
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  /* Status step */
+  .step-text {
+    @apply text-sm;
+    color: var(--color-text-muted);
+  }
+  .step-text--active {
+    @apply font-medium;
+    color: var(--color-primary-text);
+  }
+  .step-text--done {
+    color: var(--color-success-text);
+  }
+  .step-text--error {
+    color: var(--color-error-body);
+  }
+  .step-text--pending {
+    color: var(--color-text-muted);
+  }
+
+  .step-spinner {
+    @apply w-5 h-5 animate-spin;
+    color: var(--color-primary-icon);
+  }
+  .step-check {
+    @apply w-5 h-5;
+    color: var(--color-success-icon);
+  }
+  .step-error-icon {
+    @apply w-5 h-5;
+    color: var(--color-error);
+  }
+  .step-dot {
+    @apply w-3 h-3 rounded-full border-2;
+    border-color: var(--color-step-dot);
+  }
+
+  /* Success state */
+  .success-icon-ring {
+    @apply flex items-center justify-center w-16 h-16 rounded-full;
+    background-color: var(--color-success-bg);
+  }
+  .success-icon {
+    @apply w-8 h-8;
+    color: var(--color-success);
+  }
+  .job-id-box {
+    @apply w-full rounded-xl px-5 py-4;
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+  }
+  .job-id-label {
+    @apply text-xs font-medium uppercase tracking-wider mb-1;
+    color: var(--color-text-muted);
+  }
+  .job-id-value {
+    @apply font-mono text-base font-semibold break-all;
+    color: var(--color-primary-text);
+  }
+  .success-email {
+    @apply font-medium;
+    color: var(--color-text-subtle);
+  }
+
+  /* Error banner */
+  .error-banner {
+    @apply rounded-lg px-4 py-3 flex items-start gap-3;
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+  }
+  .error-banner-icon {
+    @apply w-4 h-4 mt-0.5 flex-shrink-0;
+    color: var(--color-error);
+  }
+  .error-banner-title {
+    @apply text-sm font-medium;
+    color: var(--color-error-text);
+  }
+  .error-banner-body {
+    @apply text-xs mt-0.5;
+    color: var(--color-error-body);
+  }
+}

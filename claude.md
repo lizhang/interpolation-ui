@@ -46,63 +46,13 @@ Components:
 ## Backend server
 add configuration for backend API Server url, local will use localhost
 
-## Backend Contract (ONLY TWO CALLS)
+## Backend Contract
 
-### 1) Create Upload Session
-POST `/api/uploads`
+See [`src/api/api.md`](src/api/api.md).
 
-Request JSON:
-{
-  "email": "user@example.com",
-  "startFile": { "name": "start.png", "contentType": "image/png", "size": 12345 },
-  "endFile":   { "name": "end.png",   "contentType": "image/png", "size": 67890 }
-}
+## Styling
 
-Response JSON:
-{
-  "uploadId": "upl_123",
-  "start": {
-    "key": "uploads/upl_123/start.png",
-    "upload": {
-      "url": "https://bucket.s3.amazonaws.com/",
-      "fields": { ...presigned POST fields... }
-    }
-  },
-  "end": {
-    "key": "uploads/upl_123/end.png",
-    "upload": {
-      "url": "https://bucket.s3.amazonaws.com/",
-      "fields": { ...presigned POST fields... }
-    }
-  }
-}
-
-Behavior:
-- Registers the upload session
-- Returns an `uploadId`
-- Returns two pre-signed S3 POST payloads for direct browser upload:
-  - one for the start frame
-  - one for the end frame
-
-### 2) Submit Job
-POST `/api/jobs`
-
-Request JSON:
-{
-  "email": "user@example.com",
-  "uploadId": "upl_123"
-}
-
-Response JSON:
-{
-  "jobId": "job_abc",
-  "status": "QUEUED"
-}
-
-Behavior:
-- Verifies the uploaded files exist in S3 for the given `uploadId`
-- Enqueues the FILM processing job
-- Returns the queued `jobId`
+See [`style.md`](style.md) for theme variables, component classes, and styling rules.
 
 ## Implementation Rules
 - Keep API calls in `src/api/`:

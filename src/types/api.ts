@@ -30,3 +30,8 @@ export interface SubmitJobResponse {
   jobId: string
   status: string
 }
+
+export interface StatsResponse {
+  visits: number
+  submissions: number
+}
